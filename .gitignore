@@ -1,0 +1,16 @@
+node_modules/
+.next/
+out/
+.env*
+!.env.example
+.openai/*.tar.gz
+
+.release/
+.vercel/
+
+.DS_Store
+.openai/
+artifacts/
+chronos-review.zip
+*.tsbuildinfo
+next-env.d.ts
