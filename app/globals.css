@@ -85,3 +85,25 @@ button:disabled {opacity:.57;cursor:not-allowed}
 }
 @keyframes orbit { to { transform: rotate(360deg) } }
 @media (prefers-reduced-motion: reduce) { .waiting::before {animation:none} }
+
+.site-footer {margin-top:32px;border-top:1px solid var(--line);background:#060c19}
+.footer-grid {display:grid;grid-template-columns:1.55fr repeat(3,1fr);gap:32px;padding:44px 0}
+.footer-grid .brand {color:#fff7e5}
+.footer-grid nav a {display:block;width:fit-content;padding:6px 0}
+.footer-base {border-top:1px solid var(--line)}
+.site-footer a:hover {color:#ffe2a8;text-decoration:underline;text-underline-offset:4px}
+a:focus-visible {outline:2px solid var(--gold);outline-offset:4px}
+.guide {padding:clamp(38px,6vw,76px) 0 20px}
+.guide h1 {font-size:clamp(40px,6vw,70px);line-height:1.08}
+.guide .intro {font:clamp(21px,2.4vw,26px)/1.45 var(--serif);color:var(--gold);margin-bottom:36px}
+.guide section {padding:26px 0;border-top:1px solid var(--line)}
+.guide section p {color:#c4cfe0;line-height:1.8;margin-top:10px;max-width:72ch}
+@media(max-width:900px){
+  .footer-grid {grid-template-columns:repeat(3,1fr)}
+  .footer-grid>div {grid-column:1/-1}
+}
+@media(max-width:620px){
+  .footer-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 15px}
+  .footer-grid nav:last-child {grid-column:1/-1}
+  .footer-base {flex-direction:column;align-items:flex-start}
+}

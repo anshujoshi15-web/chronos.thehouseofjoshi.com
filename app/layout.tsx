@@ -1,3 +1,4 @@
+import Footer from "./Footer"
 import './globals.css'
 import Providers from './providers'
 
@@ -12,5 +13,5 @@ export const metadata = {
   twitter: { card: 'summary_large_image', title, description, images }
 }
 export default function Layout({children}:{children:React.ReactNode}){
-  return <html lang="en"><body><Providers>{children}</Providers></body></html>
+  return <html lang="en"><body><Providers>{children}</Providers><Footer/></body></html>
 }
