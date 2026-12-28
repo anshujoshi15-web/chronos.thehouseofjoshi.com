@@ -8,12 +8,14 @@
     "test": "node --test test/*.test.cjs",
     "compile": "node scripts/compile.cjs",
     "deploy": "node scripts/deploy.cjs",
-    "keeper": "node scripts/keeper.cjs"
+    "keeper": "node scripts/keeper.cjs",
+    "premium": "node scripts/premium.cjs"
   },
   "dependencies": {
-    "@openzeppelin/contracts": "5.0.2",
+    "@openzeppelin/contracts": "5.1.0",
     "@tanstack/react-query": "^5.90.0",
     "next": "16.5.3",
+    "qrcode": "1.5.4",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "viem": "^2.38.0",
@@ -23,12 +25,14 @@
   },
   "devDependencies": {
     "@types/node": "^22.0.0",
+    "@types/qrcode": "1.5.6",
     "@types/react": "^19.1.0",
     "autoprefixer": "^10.4.0",
     "ethers": "^6.15.0",
     "ganache": "^7.9.2",
     "postcss": "^8.5.0",
-    "solc": "0.8.20",
+    "prettier": "3.10.3",
+    "solc": "0.8.24",
     "tailwindcss": "^3.4.17",
     "typescript": "^5.9.0"
   }

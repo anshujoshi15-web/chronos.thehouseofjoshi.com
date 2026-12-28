@@ -107,3 +107,11 @@ a:focus-visible {outline:2px solid var(--gold);outline-offset:4px}
   .footer-grid nav:last-child {grid-column:1/-1}
   .footer-base {flex-direction:column;align-items:flex-start}
 }
+.stack > * + * {margin-top:14px}
+.stack button {margin-right:8px}
+.stack label {color:#cbd5e1; font-size:14px}
+.stack input:not([type=checkbox]),.stack select {display:block;margin-top:6px;color:#fff7e5}
+.stack input[type=checkbox] {width:auto;margin-right:6px;accent-color:var(--gold)}
+.record {padding:16px;border:1px solid var(--line);background:#070f2188;border-radius:5px;font-size:14px;line-height:1.7}
+.stack summary {color:var(--gold);cursor:pointer}
+.stack details[open] > * {margin-bottom:12px}

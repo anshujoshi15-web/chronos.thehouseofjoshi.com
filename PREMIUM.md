@@ -1,0 +1,12 @@
+# Optional premium operations
+
+This integration is disabled by default. No payment, subscription, message or support account has been created. The client never checks premium status to authorize a vault action.
+
+## Before activation
+
+1. Configure a hosted Stripe payment link for one recurring USD 49 annual price. Set NEXT_PUBLIC_PREMIUM_URL to the hosted buy.stripe.com URL and NEXT_PUBLIC_SUPPORT_EMAIL to the staffed priority inbox only after verifying checkout, cancellation, consent, privacy policy, refunds and support coverage. Rebuild the static site. Configure a billing portal separately.
+2. Verify the subscription, wallet ownership, network, contract, vault ID and contact channels privately. Obtain explicit consent for each channel and reports. Keep a private enrollment register outside the repository and web root. Revoke consent locally on unsubscribe or phone opt-out. Rotate the register on wallet changes. This workflow requires operator enrollment. There is no automatic checkout webhook.
+3. In a protected CHRONOS_PRIVATE_DIR create members.json as an array of records with subscription (Stripe subscription ID), chainId (number), contract (exact VAULT_ADDRESS), vaultId (decimal string), owner (public address), optIn (boolean), email, emailVerified, sms (E.164), smsVerified and report (boolean). Mark only opted-in verified channels true. Protect this directory and restrict retention and backups.
+4. Set RPC_URL, VAULT_ADDRESS, EXPECTED_CHAIN_ID, CHRONOS_PRIVATE_DIR, STRIPE_SECRET_KEY (read-only subscriptions), STRIPE_PRICE_ID, RESEND_API_KEY, REMINDER_FROM, TWILIO_ACCOUNT_SID, TWILIO_AUTH_TOKEN and SMS_FROM in the worker environment, never in client configuration. Use sandbox accounts and controlled recipients first.
+5. Run `npm run premium` daily on a single host with persistent private storage. Without SEND_REMINDERS=yes it only checks eligibility and reports due work. Confirm consent and sender compliance before enabling deliveries. One alert per stage is queued at 30, 7, 1 and 0 days, plus the start of a longer grace period. A monthly email reports check-in time, acceptance and inventory counts. A missed schedule can skip stages.
+6. A pending delivery marker prevents blind retries after a crash or provider error. Check provider logs before manually clearing a failed marker. Monitor job exit status and provider delivery failures. Use separate calendar reminders even when subscribed. Serve priority support from the configured inbox after checking current membership. Never ask for recovery phrases or signing keys.
